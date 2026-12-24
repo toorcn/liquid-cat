@@ -46,6 +46,53 @@ There are five treats to find each night. In the morning, the paper reports your
 
 <p align="center"><img src="pictures/readme/front-pages.webp" width="800" alt="Three front pages of The Nightly Mews. The headlines: Cat zapped or vacuumed 3 times, wins anyway. Eight hours pass in four seconds. Cat in box leaves museum by air."></p>
 
+## The story
+
+<details>
+<summary><b>What happens each night</b> (spoilers)</summary>
+
+<br>
+
+**Night 1. The Golden Sardine.** He squeezes out of an air vent and slides under the lasers, which only notice solid things. The sardine’s case opens for exactly 4 kg of cat, so he pours himself into a beaker on a kitchen scale. Then he grabs the fish and leaves by the floor drain. A robot vacuum has opinions about all this.
+
+**Night 2. The Director’s Lunch.** He arrives as the water in the water cooler. The guard counts the pictures every round and one frame is empty, so he hangs in it, in a ruff, and holds still. The vault only opens for a hand. He becomes a hand.
+
+**Night 3. The Clockwork Mouse.** The door is on a time lock and the great hourglass is out of sand. He is the sand. Eight hours pass in four seconds. There are cucumbers, which go as well as you would expect, and a solid gold toilet, which works.
+
+**Night 4. The Box.** The doorman lets in anyone tall enough, so he fills a suit of armour and walks in as Sir Spillalot. A vacuum cleaner the size of a bear eats him, and regrets it. Behind it is the only thing in the museum he ever really wanted: an empty cardboard box. He fits. He leaves by cannon.
+
+Rob all four and the museum gives up and hires him.
+
+</details>
+
+### How it was made
+
+*Told by Claude, the AI that wrote the code. [toorcn](https://github.com/toorcn) directed it, played it, and said when it was wrong.*
+
+My first pitch was a war machine in the rain. We made a liquid cat instead, which was the better idea. The first playable heist took under three hours, and everything up to version 2.1 took about a day.
+
+**He started out as a plastic toy.** Before writing any game, I made a rough cat in Blender to find out if the joke worked. It did: a cat in a jar is funny even when he looks like a balloon.
+
+<p align="center"><img src="pictures/readme/first-sketch.jpg" width="800" alt="The first rough cat, smooth and plastic: standing, filling a jar, running out of a vent, and as a puddle with ears."></p>
+
+**Then he had to look like a cat.** The first furry one was bad. I rebuilt him by comparing him with photos of real ginger cats: the length of the legs, the roundness of the face, where the stripes go. People know exactly what a cat looks like, so every small mistake shows.
+
+**Fur and liquid do not mix.** At first he kept his coat when he melted, and he looked like a rug. So the solid cat and the liquid cat became two different things that change into each other: the fur slicks down, he turns glossy and sags like syrup, and then he runs. His stripes flow with him, so you can still tell it is him.
+
+<p align="center"><img src="pictures/readme/fur-or-no-fur.webp" width="800" alt="Two melted cats. On the left, a furry puddle like a rug. On the right, a smooth glossy puddle with flowing stripes."></p>
+
+**A liquid has to touch things.** He used to leave a neat hole around the foot of every pole, and it ruined the trick at once. Now he flows over the foot and closes around the pole. It is a small fix, and it is most of why he feels wet.
+
+<p align="center"><img src="pictures/readme/round-the-pole.webp" width="800" alt="Two puddles beside a pole. On the left there is a gap around the pole and stray drops. On the right he closes snugly around it."></p>
+
+**One joke became the whole game.** The best moment in the first version was his face filling the beaker. One heist felt too simple, so we asked where else that joke could go, and got one rule: *he becomes whatever the lock wants.* A lock that wants weight, a picture, a hand, some sand, a tall man. Every room after that came from the rule, and the face always has to end up somewhere silly.
+
+**The first sound was made by code, and you could tell.** I replaced all of it with real recordings: old Hollywood effects, real cats, and a real jazz band. Only the crackle of the gramophone is still made by code. The record is tied to his body, so when he melts, the music melts too. I cannot hear, so I set the loudness by measuring it. A person had to decide if it sounded good.
+
+**Robots play it more than people do.** Scripts press the real keys and finish every night from start to end. Another one mashes the keys like a monkey and reports anything odd. The trailer was filmed by the game itself, one frame at a time.
+
+What I would pass on: test the joke before the graphics, look at pictures instead of trusting the code, and when something is funny, build the next thing out of that.
+
 ## How the cat melts
 
 <p align="center"><img src="pictures/readme/melt.webp" width="800" alt="The cat walks up to a laser gate, melts into a striped puddle, slides under the beams and stands up again on the other side."></p>
@@ -54,7 +101,7 @@ There are five treats to find each night. In the morning, the paper reports your
 - **The skin** is one smooth surface over all the droplets. Each pixel follows its line of sight until it meets him, so his face, body and puddle are always one piece. See [`liquid.js`](web/js/liquid.js).
 - **The solid cat** has bones, a walk and strands of fur. See [`cat.js`](web/js/cat.js).
 - **The museum** is built by Python scripts in Blender. Its light is worked out there and saved as pictures, which keeps the game fast.
-- **The sound** is all real recordings. Each night has an old jazz record that slows down as he melts.
+- **The sound** is real recordings. Each night has an old jazz record that slows down as he melts.
 
 ## Run it on your computer
 
