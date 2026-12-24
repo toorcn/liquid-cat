@@ -1,0 +1,247 @@
+{
+ "about": "What build/sounds.py cuts out of each recording: [start, length, first sound]. Seconds",
+ "noises": {
+  "fall": {
+   "file": "G24-01-Warner Brothers Body Fall.mp3",
+   "url": "https://archive.org/download/GOLD_TAPE_24_Body_Falls/G24-01-Warner%20Brothers%20Body%20Fall.mp3",
+   "takes": [null, [12.8, 0.9, 0.018], null,
+    [17.3, 0.9, 0.013]]
+  },
+  "plunger": {
+   "file": "G39-14-Rubber Plunger.mp3",
+   "url": "https://archive.org/download/GOLD_TAPE_39_Miscellaneous/G39-14-Rubber%20Plunger.mp3",
+   "takes": [null, [5.8, 0.4, 0.01], null,
+    [7.32, 0.6, 0.047], null,
+    [8.77, 0.6, 0.149], [9.53, 0.75, 0.184], null,
+    [14.04, 0.9, 0.188]]
+  },
+  "pipe": {
+   "file": "R16-34-Banging Metal Pipe.mp3",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-34-Banging%20Metal%20Pipe.mp3",
+   "takes": [[0.15, 1.2, 0.038]]
+  },
+  "suck": {
+   "file": "R15-53-Blood Sucking.mp3",
+   "url": "https://archive.org/download/Red_Library_Sci-Fi/R15-53-Blood%20Sucking.mp3",
+   "takes": [null, [13.49, 1.7, 0.003]]
+  },
+  "paper": {
+   "file": "R18-58-Crumple Heavy Paper.mp3",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-58-Crumple%20Heavy%20Paper.mp3",
+   "takes": [null, [3.0, 1.2, 0], null,
+    [8.44, 1.3, 0.001]]
+  },
+  "boing": {
+   "file": "G39-03-Cartoon Boings.mp3",
+   "url": "https://archive.org/download/GOLD_TAPE_39_Miscellaneous/G39-03-Cartoon%20Boings.mp3",
+   "takes": [null, [4.04, 1.5, 0.004], [9.0, 1.5, 0.013], null,
+    [12.27, 1.2, 0.007]]
+  },
+  "stretch": {
+   "file": "TOONStrch_Stretching bow or balloon_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_CARTOON/STRETCH/TOONStrch_Stretching%20bow%20or%20balloon_CS_USC.mp3",
+   "takes": [[0.84, 2.0, 0.026], [8.31, 1.35, 0.001], [11.03, 1.2, 0.01], [13.56, 1.6, 0.002]]
+  },
+  "glug": {
+   "file": "R30-23-Pour Liquid from Bottle to Glass.mp3",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_5/R30-23-Pour%20Liquid%20from%20Bottle%20to%20Glass.mp3",
+   "takes": [[1.46, 0.3, 0.07], [2.04, 0.6, 0], null,
+    [10.0, 0.95, 0.067], [13.0, 1, 0.007], [16.4, 0.3, 0.06]]
+  },
+  "corks": {
+   "file": "R30-41-Pull Corks Out of Bottle.mp3",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_5/R30-41-Pull%20Corks%20Out%20of%20Bottle.mp3",
+   "takes": [[1.85, 0.3, 0.02], [3.49, 0.3, 0.02], [5.5, 0.5, 0.06], [7.0, 0.4, 0.057], [8.8, 0.4, 0.034], [5.8, 0.3, 0.005], [7.21, 0.3, 0.005], [8.92, 0.3, 0.005]]
+  },
+  "cork": {
+   "file": "TOONPop_Comedy cartoon cork pop_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_CARTOON/POP/TOONPop_Comedy%20cartoon%20cork%20pop_CS_USC.mp3",
+   "takes": [[0.1, 0.5, 0.046]]
+  },
+  "latch": {
+   "file": "DOORHdwr_Short door latch_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_DOORS/HARDWARE/DOORHdwr_Short%20door%20latch_CS_USC.mp3",
+   "takes": [[-0.0, 0.6, 0.018]]
+  },
+  "bubbles": {
+   "file": "R25-04-Blow Bubbles with Straw.mp3",
+   "url": "https://archive.org/download/Red_Library_Water_2/R25-04-Blow%20Bubbles%20with%20Straw.mp3",
+   "takes": [null, [1.96, 1.4, 0.059]]
+  },
+  "slam": {
+   "file": "R19-29-Banging, Open and Close Large Metal Door.mp3",
+   "url": "https://archive.org/download/Red_Library_Impacts/R19-29-Banging%2C%20Open%20and%20Close%20Large%20Metal%20Door.mp3",
+   "takes": [[0.4, 1.5, 0.028]]
+  },
+  "clank": {
+   "file": "R16-31-Metal Clank and Ring.mp3",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-31-Metal%20Clank%20and%20Ring.mp3",
+   "takes": [[0.3, 1.2, 0.038]]
+  },
+  "siren": {
+   "file": "ALRMSirn_Hand Cranked siren_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_ALARMS/SIREN/ALRMSirn_Hand%20Cranked%20siren_CS_USC.mp3",
+   "takes": [null, [13.2, 2.3, 0]]
+  },
+  "vacuum": {
+   "file": "R16-47-Vacuum Running Closer.mp3",
+   "url": "https://archive.org/download/Red_Library_Machines_1/R16-47-Vacuum%20Running%20Closer.mp3",
+   "takes": [[15.9, 3.3, 0], [26.2, 1.6, 0]]
+  },
+  "hum": {
+   "file": "R21-41-Electric Light Hum.mp3",
+   "url": "https://archive.org/download/Red_Library_Sci-Fi/R21-41-Electric%20Light%20Hum.mp3",
+   "takes": [[3.2539, 2.45, 0]]
+  },
+  "timer": {
+   "file": "R28-22-Small Clock Ticking.mp3",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R28-22-Small%20Clock%20Ticking.mp3",
+   "takes": [[4.0, 2.4, 0.009]]
+  },
+  "glass": {
+   "file": "GLASCrsh_Small glass breaks_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_GLASS/CRASH%20%26%20DEBRIS/GLASCrsh_Small%20glass%20breaks_CS_USC.mp3",
+   "takes": [[0.1, 1.2, 0.026], [1.47, 1.2, 0.029], [3.64, 1.1, 0.026], [8.28, 0.9, 0.028], [9.89, 1.2, 0.023]]
+  },
+  "chime": {
+   "file": "G25-06-Detuned Grandfather Clock.mp3",
+   "url": "https://archive.org/download/GOLD_TAPE_25_Clocks/G25-06-Detuned%20Grandfather%20Clock.mp3",
+   "takes": [[21.3, 1.6, 0]]
+  },
+  "fuse": {
+   "file": "R27-34-Fuse Burning.mp3",
+   "url": "https://archive.org/download/Red_Library_Fire/R27-34-Fuse%20Burning.mp3",
+   "takes": [[2.0, 1.95, 0]]
+  },
+  "steps": {
+   "file": "R10-25-Steady Light Steps.mp3",
+   "url": "https://archive.org/download/Red_Library_Footsteps_1/R10-25-Steady%20Light%20Steps.mp3",
+   "takes": [[0.64, 0.45, 0.117], [1.31, 0.4, 0.029], [2.1, 0.35, 0.031], [2.71, 0.35, 0.089], [3.43, 0.35, 0.039], [4.13, 0.3, 0.023], [4.83, 0.25, 0.021], [5.44, 0.3, 0.018]]
+  },
+  "pane": {
+   "file": "GLASCrsh_Large pane of glass breaks; dull; sweetener_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_GLASS/CRASH%20%26%20DEBRIS/GLASCrsh_Large%20pane%20of%20glass%20breaks%3B%20dull%3B%20sweetener_CS_USC.mp3",
+   "takes": [[-0.0, 1.5, 0.046]]
+  },
+  "swish": {
+   "file": "SWSH_Processed swishes_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_SWOOSHES/SWISH/SWSH_Processed%20swishes_CS_USC.mp3",
+   "takes": [null, [4.2, 0.85, 0.001]]
+  },
+  "boom": {
+   "file": "EXPLReal_Explosion; good_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_EXPLOSIONS/REAL/EXPLReal_Explosion%3B%20good_CS_USC.mp3",
+   "takes": [[0.1, 2.3, 0.017]]
+  },
+  "bomb": {
+   "file": "R12-27-Falling Bombs Whistle.mp3",
+   "url": "https://archive.org/download/Red_Library_Weapons_Misc/R12-27-Falling%20Bombs%20Whistle.mp3",
+   "takes": [[8.3, 2.4, 0.001]]
+  },
+  "catfight": {
+   "file": "ANMLCat_Vicious alley cat fight_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_ANIMALS/CAT%20DOMESTIC/ANMLCat_Vicious%20alley%20cat%20fight_CS_USC.mp3",
+   "takes": [[4.85, 0.95, 0], [11.5, 1.55, 0.035], [16.0, 1.05, 0.002]]
+  },
+  "throat": {
+   "file": "R15-24-Man Clearing Throat and Coughing.mp3",
+   "url": "https://archive.org/download/Red_Library_Voices_Men_1/R15-24-Man%20Clearing%20Throat%20and%20Coughing.mp3",
+   "takes": [[0.4, 0.75, 0.02], [2.0, 0.7, 0.02]]
+  },
+  "bell": {
+   "file": "BELLDoor_Door bell; door chime (Columbia Pictures)_CHS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_BELLS/DOORBELL/BELLDoor_Door%20bell%3B%20door%20chime%20(Columbia%20Pictures)_CHS_USC.mp3",
+   "takes": [[0.25, 1.7, 0.038]]
+  },
+  "cat": {
+   "file": "Meow_of_a_pleading_cat.oga",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Meow_of_a_pleading_cat.oga",
+   "takes": [[0.29, 1.22], [3.6, 1.2], [6.7, 0.9], [9.42, 1.45]]
+  },
+  "mew": {
+   "file": "2015-11-24.νιαούρισμα.Νιάου.noise_reduced.flac",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/2015-11-24.%CE%BD%CE%B9%CE%B1%CE%BF%CF%8D%CF%81%CE%B9%CF%83%CE%BC%CE%B1.%CE%9D%CE%B9%CE%AC%CE%BF%CF%85.noise_reduced.flac",
+   "takes": [[0.13, 0.85]]
+  },
+  "siam": {
+   "file": "Meow_of_a_Siamese_cat_-_freemaster2.wav",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Meow_of_a_Siamese_cat_-_freemaster2.wav",
+   "takes": [[0.12, 0.98]]
+  },
+  "now": {
+   "file": "GettingOutImpatient.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/GettingOutImpatient.ogg",
+   "takes": [[4.53, 0.95], [7.9, 1.4]]
+  },
+  "purr": {
+   "file": "Whiskers'_purr_edit.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Whiskers%27_purr_edit.ogg",
+   "takes": [[0.3, 2.85], [6.75, 2.05]]
+  },
+  "flush": {
+   "file": "Toilet_flush2.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Toilet_flush2.ogg",
+   "takes": [[1.62, 4.2]]
+  },
+  "clang": {
+   "file": "R16-34-Banging Metal Pipe.mp3",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-34-Banging%20Metal%20Pipe.mp3",
+   "takes": [[1.46, 0.33], [1.81, 0.33], [6.05, 0.55], [6.7, 0.55], [7.31, 0.55], [11.28, 0.38]]
+  },
+  "crackle": {
+   "file": "R18-58-Crumple Heavy Paper.mp3",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-58-Crumple%20Heavy%20Paper.mp3",
+   "takes": [[1.92, 0.5], [4.5, 0.5], [8.42, 0.5], [11.05, 0.5]]
+  },
+  "tink": {
+   "file": "GLASCrsh_Small glass breaks_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_GLASS/CRASH%20%26%20DEBRIS/GLASCrsh_Small%20glass%20breaks_CS_USC.mp3",
+   "takes": [[5.62, 0.3], [7.18, 0.35], [16.0, 0.35]]
+  },
+  "shards": {
+   "file": "GLASCrsh_Small glass breaks_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_GLASS/CRASH%20%26%20DEBRIS/GLASCrsh_Small%20glass%20breaks_CS_USC.mp3",
+   "takes": [[8.2, 1.0], [10.15, 1.0], [13.85, 0.75]]
+  },
+  "creak": {
+   "file": "TOONStrch_Stretching bow or balloon_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_CARTOON/STRETCH/TOONStrch_Stretching%20bow%20or%20balloon_CS_USC.mp3",
+   "takes": [[4.98, 0.3], [16.85, 0.95], [20.2, 0.75], [32.9, 1.0]]
+  },
+  "hiss": {
+   "file": "R27-34-Fuse Burning.mp3",
+   "url": "https://archive.org/download/Red_Library_Fire/R27-34-Fuse%20Burning.mp3",
+   "takes": [[9.0, 1.2]]
+  },
+  "sparks": {
+   "file": "R27-34-Fuse Burning.mp3",
+   "url": "https://archive.org/download/Red_Library_Fire/R27-34-Fuse%20Burning.mp3",
+   "takes": [[17.75, 0.5], [18.9, 0.5], [20.2, 0.5]]
+  },
+  "strike": {
+   "file": "G25-06-Detuned Grandfather Clock.mp3",
+   "url": "https://archive.org/download/GOLD_TAPE_25_Clocks/G25-06-Detuned%20Grandfather%20Clock.mp3",
+   "takes": [[21.2, 3.0]]
+  },
+  "whoosh": {
+   "file": "SWSH_Processed swishes_CS_USC.mp3",
+   "url": "https://archive.org/download/SSE_Library_SWOOSHES/SWISH/SWSH_Processed%20swishes_CS_USC.mp3",
+   "takes": [[12.0, 1.0], [20.75, 1.6]]
+  }
+ },
+ "loops": {
+  "hum": ["hum", 10, 3, 0.5],
+  "vac": ["vacuum", 11, 4, 0.6],
+  "slosh": ["bubbles", 2.5, 5, 0.5],
+  "purr": ["purr", 0.4, 2.5, 0.35],
+  "siren": ["siren", 36, 7, 1.0],
+  "suck": ["suck", 15, 2, 0.4],
+  "fuse": ["fuse", 18, 3, 0.4]
+ },
+ "tunes": {
+  "1": ["panama", "https://upload.wikimedia.org/wikipedia/commons/f/f0/Panama_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3", 120.6, 4.6],
+  "2": ["marmalade", "https://upload.wikimedia.org/wikipedia/commons/d/da/Clarinet_Marmalade_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3", 41.95, 4.8],
+  "3": ["strain", "https://upload.wikimedia.org/wikipedia/commons/8/8f/That_Da-Da_Strain_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3", 68.45, 3.8],
+  "4": ["tiger", "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tiger_Rag_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3", 0.2, 4.6]
+ }
+}

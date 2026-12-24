@@ -1,0 +1,18 @@
+// Runs inside the page, for build/reel.mjs only. The game's clock is taken over: a frame is a sixtieth of a second however long it takes to draw, so a film never stutters.
+{
+  let clock = 100, id = 1e6, raf = [], shot = null, n = 0, open = 0, s = 7; const timers = [], real = window.setTimeout.bind(window), clear = window.clearTimeout.bind(window), yields = []; const ch = new MessageChannel; ch.port1.onmessage = () => yields.shift()?.(); const breathe = () => new Promise(r => { yields.push(r); ch.port2.postMessage(0) })
+  Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }   // the same film every time
+  window.setTimeout = (f, ms = 0, ...a) => { timers.push({ id: ++id, t: clock + Math.max(0, ms) / 1000, f: () => f(...a) }); return id }; window.clearTimeout = i => { const k = timers.findIndex(q => q.id === i); k < 0 ? clear(i) : timers.splice(k, 1) }; performance.now = () => clock * 1000; window.requestAnimationFrame = f => { raf.push(f); return ++id }
+  const view = document.querySelector('#view'), draw = frame.draw.bind(frame); window.lens = null; frame.draw = (...a) => { if (!shot) return; if (window.lens) { const l = lens(clock - shot.t0, game), c = frame.cam; if (l) { c.position.set(...l[0]); c.fov = l[2] || 40; c.updateProjectionMatrix(); c.up.set(Math.sin(l[3] || 0), Math.cos(l[3] || 0), 0); c.lookAt(...l[1]); c.up.set(0, 1, 0); cat.sync(0, game.vel, c) } } draw(...a) }
+  const pic = document.createElement('canvas'), x = pic.getContext('2d', { alpha: false }); x.imageSmoothingQuality = 'high'
+  const save = async () => { pic.width !== FILM.w && Object.assign(pic, { width: FILM.w, height: FILM.h }); x.imageSmoothingQuality = 'high'; x.drawImage(view, 0, 0, FILM.w, FILM.h); const k = n++, to = shot.name; const b = await new Promise(r => pic.toBlob(r, 'image/jpeg', FILM.q)); open++; fetch(`http://127.0.0.1:${FILM.port}/${to}/${String(k).padStart(5, '0')}.jpg`, { method: 'POST', body: new Blob([b]) }).finally(() => open--); while (open > 5) await breathe() }
+  const one = async () => { clock += 1 / 60; for (;;) { timers.sort((a, b) => a.t - b.t); if (!timers.length || timers[0].t > clock + 1e-6) break; timers.shift().f() } await breathe(); const L = raf; raf = []; for (const f of L) f(clock * 1000); if (shot) await save(); await breathe() }
+  window.drive = async f => { let done = false, out, bad; f().then(v => { out = v; done = true }, e => { bad = e; done = true }); await breathe(); while (!done) await one(); if (bad) throw bad; return out }
+  window.nap = ms => new Promise(r => setTimeout(r, ms)); window.till = async (f, max = 15000) => { const t = clock; while (!f()) { if ((clock - t) * 1000 > max) throw new Error('never: ' + f); await new Promise(r => requestAnimationFrame(r)) } }
+  window.shoot = name => { shot = { name, t0: clock }; n = 0; marks.push([name, clock]) }; window.cut = () => { if (shot) marks.push([shot.name + ' ends', clock, n]); shot = null; window.lens = null }; window.settle = async () => { while (open) await breathe() }; window.marks = []
+  // every sound the game asks for, with its time. build/tape.js plays them back
+  window.events = []; sound.needle = () => {}; const start = sound.start.bind(sound), had = {}; sound.start = () => {
+    const first = !sound.c; start(); if (!first) return; Object.defineProperty(sound.c, 'currentTime', { get: () => clock }); for (const k of ['play', 'meow', 'pitch']) sound[k] = (...a) => { events.push([+clock.toFixed(4), k, a]) }
+    sound.level = (k, v, t) => { if (Math.abs((had[k] ?? 0) - v) > .002 || !v && had[k]) { had[k] = v; events.push([+clock.toFixed(4), 'level', [k, +v.toFixed(4), t]]) } }
+  }
+}

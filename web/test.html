@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><title>test</title><style>html,body{margin:0;height:100%;background:#000}canvas{width:100%;height:100%;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { T, V3, G, museum, Frame, lightKit } from './js/gfx.js'
+import { Cat, ease } from './js/cat.js'
+import { buildWorld } from './js/world.js'
+const j = f => fetch(f).then(r => r.json()), L = new T.TextureLoader(), tx = async (f, srgb, rep, mip, flip = false) => { const t = await L.loadAsync('img/' + f); t.flipY = flip; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = rep ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.generateMipmaps = mip; t.minFilter = mip ? T.LinearMipmapLinearFilter : T.LinearFilter; t.anisotropy = mip ? 8 : 1; return t }
+const F = window.F = new Frame(document.getElementById('c')); F.r.debug.onShaderError = (gl, p, v, f) => { console.error('VS', gl.getShaderInfoLog(v), 'FS', gl.getShaderInfoLog(f), 'LINK', gl.getProgramInfoLog(p)) }
+const [mj, cj, level, light, arch, props, marbA, marbB, wood, detail, print, rw, re] = await Promise.all([j('data/museum.json'), j('data/cat.json'), j('data/level.json'), j('data/light.json'), tx('light-arch.webp'), tx('light-props.webp'), tx('marble-a.webp', 1, 1, 1), tx('marble-b.webp', 1, 1, 1), tx('wood.webp', 1, 1, 1), tx('detail.webp', 0, 1, 1), tx('print.webp', 1, 0, 1, true), tx('room-west.webp'), tx('room-east.webp')])
+G.uRoomW.value = rw; G.uRoomE.value = re; G.uRoomEnc.value.set(...light.room); G.uLaser.value = 0
+const m = museum(mj, { enc: light.light, arch, props, marbA, marbB, wood, detail, print }); F.scene.add(m); F.mirrored.push(on => { m.material.uniforms.uMirror.value = on ? null : F.mirror.texture })
+const world = window.world = buildWorld(level), cat = window.cat = new Cat(cj, F, lightKit(level, light, world)); Object.assign(window, { G, T, V3 })
+window.st = { x: -5.3, y: 0, z: -.35, yaw: .3, speed: 0, turn: 0, vy: 0, grounded: true, dt: 1 / 60 }
+window.look = (a, b, fov = 62) => { F.cam.fov = fov; F.cam.position.set(a[0], a[2], -a[1]); F.cam.lookAt(b[0], b[2], -b[1]); F.cam.updateProjectionMatrix() }
+window.near = (dx, dy, dz, fov = 38, ty = .2) => { F.cam.fov = fov; F.cam.position.set(st.x + dx, st.y + dy, st.z + dz); F.cam.lookAt(st.x, st.y + ty, st.z); F.cam.updateProjectionMatrix() }
+window.draw = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) { st.dt = dt; cat.pose(st) } cat.sync(1, V3(), F.cam); F.size(innerWidth, innerHeight, 1.5); G.uTime.value = performance.now() / 1000; const t = performance.now(); F.draw(); F.r.getContext().finish(); return Math.round((performance.now() - t) * 10) / 10 }
+window.ready = true; near(1.05, .35, .55); draw(30)
+</script>

@@ -1,0 +1,7 @@
+# Test pages and scripts: not part of the game
+test.html
+cold.html
+drive.js
+live.js
+stall.js
+.DS_Store

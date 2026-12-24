@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+.wrangler/
+
+# Working files and test pictures. The scripts in blender/ and build/ make them again.
+/build/*
+!/build/*.mjs
+!/build/drape.js
+!/build/trailer.js
+!/build/score.js
+!/build/noises.json
+!/build/reel.js
+!/build/drape.json
+!/build/*.py
+!/build/night.sh
+!/build/*.swift
+!/build/haircal.json
+!/build/museum.blend

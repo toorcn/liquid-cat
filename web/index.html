@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liquid Cat</title>
+<meta name="claude:search" content="Liquid Cat is a 3D browser game about a ginger cat who melts and pours himself through vents, lasers, jars and drains to steal a golden sardine from a museum at night. Play with a keyboard and mouse, a gamepad or a touch screen. Four nights, four prizes. One heist takes a minute or two.">
+<meta name="description" content="Cats are liquid. This one robs museums. Play in your browser.">
+<link rel="canonical" href="https://liquidcat.hong.build/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://liquidcat.hong.build/">
+<meta property="og:title" content="Liquid Cat">
+<meta property="og:description" content="Cats are liquid. This one robs museums.">
+<meta property="og:image" content="https://liquidcat.hong.build/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A ginger cat has melted into a glass jar. Only his face pokes out of the top.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071614">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Familjen+Grotesk:wght@500;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=UnifrakturCook:wght@700&display=swap">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="A ginger cat in a museum at night"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="card" role="status"><b></b><span></span></div>
+  <div id="stats"><time id="clock">0:00</time><span id="cost"></span><span id="treats" role="img" aria-label="0 of 5 treats"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <button id="pausebtn" class="ico" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div id="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 33 9 18a13.6 13.6 0 0 1 22 0Z"/></svg></div>
+  <div id="fuse" aria-hidden="true"><i></i></div>
+  <div id="pops" role="status"></div>
+  <div id="hint" role="status"></div>
+</div>
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button class="tb" data-k="jump">Jump</button>
+  <button class="tb" data-k="melt">Melt</button>
+</div>
+
+<section id="title" hidden aria-label="Liquid Cat">
+  <h1><span>Liquid</span> <span>Cat</span></h1>
+  <div id="nights" role="group" aria-label="Pick a night"></div>
+  <p>Steal the Golden Sardine.</p>
+  <div class="row"><button id="go" class="main" data-first>Break in</button><span id="best"></span></div>
+  <ul class="keys"><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Move</li><li><kbd>Space</kbd>Jump</li><li><kbd>Shift</kbd>Melt</li></ul>
+</section>
+<button id="sound" class="ico" data-sound aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+
+<section id="pause" hidden aria-label="Paused">
+  <h2>Cat nap</h2>
+  <button id="resume" class="main" data-first>Keep going</button>
+  <button id="restart" class="plain">Start over</button>
+  <button class="plain" data-home>Pick a night</button>
+  <button class="ico" data-sound aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+</section>
+
+<section id="end" hidden aria-label="Result">
+  <article>
+    <header><b>The Nightly Mews</b><span>Late edition</span></header>
+    <h2 id="headline"></h2>
+    <p id="deck"></p>
+    <canvas id="photo" width="720" height="480" role="img" aria-label="Photo from the heist"></canvas>
+    <dl id="facts"></dl>
+    <p id="record"></p>
+  </article>
+  <div class="row"><button id="next" class="main">Next night</button><button id="again" class="main">Do it again</button><button id="pick" class="plain" data-home>Pick a night</button></div>
+  <div id="brag" role="group" aria-label="Brag about it"><span>Brag about it</span><button class="site" data-post="x" aria-label="Post on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button><button class="site" data-post="instagram" aria-label="Post on Instagram" title="Instagram"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></button><button class="site" data-post="linkedin" aria-label="Post on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45Z"/></svg></button></div>
+</section>
+
+<section id="post" hidden role="dialog" aria-modal="true" aria-label="Brag about it">
+  <button id="shut" class="ico" aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <figure><img id="front" alt=""><button id="keep" class="plain">Save picture</button></figure>
+  <div id="say">
+    <div id="sites" role="group" aria-label="Where to post"><button class="site" data-site="x" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button><button class="site" data-site="instagram" aria-label="Instagram" title="Instagram"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></button><button class="site" data-site="linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45Z"/></svg></button></div>
+    <div id="note"><textarea id="words" aria-label="Your words" spellcheck="false"></textarea><div><button id="another"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.6L20 8.500M20 4v4.500h-4.500M20 13a8 8 0 0 1-14 4.600L4 15.500M4 20v-4.500h4.500"/></svg>Another one</button><span id="url"></span></div></div>
+    <button id="send" class="main"></button><a id="go2" class="main" hidden target="_blank" rel="noopener"></a>
+    <p id="how" role="status"></p>
+  </div>
+</section>
+
+<div id="load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <svg viewBox="0 0 160 200" aria-hidden="true">
+    <defs><clipPath id="inside"><path d="M42 58c0 8-14 12-14 30v78c0 12 8 20 20 20h64c12 0 20-8 20-20V88c0-18-14-22-14-30Z"/></clipPath></defs>
+    <g clip-path="url(#inside)"><g id="pour"><path fill="#d9702a" d="M0 62c20-8 34 6 54 0s34-8 54 0 34 4 52-2v140H0Z"/><path fill="none" stroke="#a84a14" stroke-width="7" stroke-linecap="round" d="M44 92c8 6 16 6 24 0M94 100c8 6 16 6 24 0M52 128c8 6 16 6 24 0M90 142c8 6 16 6 24 0M46 162c8 6 16 6 24 0"/></g></g>
+    <g id="face"><path fill="#d9702a" d="M46 58 52 20l24 18h10l24-18 4 38c0 14-14 24-34 24s-34-10-34-24Z"/><circle cx="67" cy="54" r="5" fill="#0b1f1c"/><circle cx="95" cy="54" r="5" fill="#0b1f1c"/><path d="M76 63h10l-5 5Z" fill="#f3a9a0"/></g>
+    <path fill="none" stroke="#cfe6dc" stroke-width="4" d="M42 58c0 8-14 12-14 30v78c0 12 8 20 20 20h64c12 0 20-8 20-20V88c0-18-14-22-14-30M36 56h88"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" d="M40 98v52"/>
+  </svg>
+  <p id="loadword">Pouring the cat</p>
+</div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

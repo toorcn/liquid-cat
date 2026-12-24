@@ -1,0 +1,10 @@
+// Puts web/ online at https://liquidcat.hong.build with: npx wrangler deploy
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "liquid-cat",
+  "compatibility_date": "2026-12-24",
+  "assets": { "directory": "./web" },
+  "routes": [{ "pattern": "liquidcat.hong.build", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
